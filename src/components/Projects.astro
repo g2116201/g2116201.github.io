@@ -1,19 +1,36 @@
 ---
+import QLensVisual from './visuals/QLensVisual.astro';
+import EpistemicVisual from './visuals/EpistemicVisual.astro';
+import VideoEmbed from './visuals/VideoEmbed.astro';
+
 const projects = [
   {
-    title: 'Quantum-Inspired Approach to Transformer Interpreability',
+    title: 'Quantum-Inspired Approach to Transformer Interpretability',
+    meta: 'First author',
     summary: 'First author of <a href="https://arxiv.org/pdf/2510.11963">paper</a> introducing a quantum-inspired approach to mathematically model the probability transitions facilitated by Transformer layers via Tuned lens-derived state vectors, unitary operators, and Hamiltonians. Tested ideas by designing and training multiple attention-based machine learning models using PyTorch, the codebase of which is available on <a href="https://github.com/g2116201/QLens">GitHub</a>',
-    tags: ['Interpreability', 'Quantum Mechanics', 'Research'],
+    tags: ['Interpretability', 'Quantum Mechanics', 'Research'],
+    visual: 'qlens',
+    links: [
+      { label: 'Paper', href: 'https://arxiv.org/pdf/2510.11963' },
+      { label: 'Code', href: 'https://github.com/g2116201/QLens' },
+    ],
   },
   {
     title: 'Epistemically-Motivated Proactive AI Agents',
+    meta: 'Co-author · ACL 2026',
     summary: 'Co-author to <a href="https://arxiv.org/pdf/2601.09926">ACL 2026 paper</a> proposing agentic AI framework that adopts an epistemic approach to proactivity aimed at addressing user knowledge gaps. Contributed to literature review, preprocessed 4 datasets, engaged in synthetic dataset generation, and fine-tuned a Transformer-based model',
     tags: ['Agentic AI', 'Machine Learning', 'Research'],
+    visual: 'epistemic',
+    links: [{ label: 'Paper', href: 'https://arxiv.org/pdf/2601.09926' }],
   },
   {
     title: 'Animated Math Explainers',
+    meta: 'PiMath · 21.8k+ views · 515+ subscribers',
     summary: 'Created visual math explainers using the Python library Manim for high school’s calculus students. Posted videos to the channel <a href="https://www.youtube.com/@pimath7779">PiMath</a>, which has 21.8k+ views and 515+ subscribers, with a global comment base.',
     tags: ['Teaching', 'Python', 'Design'],
+    visual: 'video',
+    caption: 'Featured: a visual explanation of integration by parts',
+    links: [{ label: 'Channel', href: 'https://www.youtube.com/@pimath7779' }],
   },
 ];
 ---
@@ -24,16 +41,37 @@ const projects = [
       <h2>Projects</h2>
       <p>A few selected pieces of my work.</p>
     </div>
-    <div class="grid">
+    <div class="list">
       {projects.map((project) => (
-        <article class="card">
-          <h3>{project.title}</h3>
-          <p set:html={project.summary} />
-          <ul>
-            {project.tags.map((tag) => (
-              <li>{tag}</li>
-            ))}
-          </ul>
+        <article class="project">
+          <figure class="media">
+            <div class="frame">
+              {project.visual === 'qlens' && <QLensVisual />}
+              {project.visual === 'epistemic' && <EpistemicVisual />}
+              {project.visual === 'video' && (
+                <VideoEmbed id="g28D_Wczd8E" title="One of Calculus's Most Famous Theorems Explained Visually" />
+              )}
+            </div>
+            {project.caption && <figcaption>{project.caption}</figcaption>}
+          </figure>
+          <div class="copy">
+            <p class="meta">{project.meta}</p>
+            <h3>{project.title}</h3>
+            <p set:html={project.summary} />
+            <ul class="tags">
+              {project.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+            <div class="links">
+              {project.links.map((link) => (
+                <a href={link.href} target="_blank" rel="noreferrer">
+                  {link.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </article>
       ))}
     </div>
@@ -41,42 +79,94 @@ const projects = [
 </section>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
   }
 
-  .card {
+  .project {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1.5rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 1.6rem;
     background: var(--white);
-    min-height: 14rem;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .project:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+
+  .project:nth-child(even) .media {
+    order: 2;
+  }
+
+  .media {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .frame {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: calc(var(--radius) - 4px);
+    background:
+      radial-gradient(circle at 80% 15%, rgba(138, 180, 255, 0.18), transparent 55%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+
+  .frame :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  figcaption {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .copy {
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
   }
 
-  .card h3 {
-    color: var(--navy);
+  .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--navy-light);
   }
 
-  .card p :global(a) {
+  .copy h3 {
+    color: var(--navy);
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+
+  .copy p :global(a) {
     color: var(--navy-light);
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
 
-  .card ul {
+  .tags {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
-    margin-top: auto;
   }
 
-  .card li {
+  .tags li {
     background: var(--off-white);
     color: var(--navy-light);
     border: 1px solid var(--border);
@@ -85,9 +175,48 @@ const projects = [
     font-size: 0.8rem;
   }
 
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background 0.2s ease;
+  }
+
+  .links a:hover,
+  .links a:focus-visible {
+    background: var(--navy-light);
+  }
+
   @media (max-width: 900px) {
-    .grid {
+    .project {
       grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding: 1.1rem;
+    }
+
+    .project:nth-child(even) .media {
+      order: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project,
+    .project:hover {
+      transition: none;
+      transform: none;
     }
   }
 </style>

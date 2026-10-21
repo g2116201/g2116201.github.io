@@ -1,0 +1,129 @@
+---
+// A user's knowledge graph with one missing concept, which the agent
+// proactively reaches toward.
+const nodes = {
+  a: [70, 82], b: [132, 56], c: [116, 132], d: [188, 104],
+  e: [60, 180], f: [152, 204], g: [218, 172],
+} as const;
+const edges = ['ab', 'ac', 'bd', 'cd', 'ce', 'ef', 'fg', 'dg', 'cf'];
+const gap = [276, 128];
+---
+
+<svg
+  viewBox="0 0 480 270"
+  role="img"
+  aria-labelledby="epistemic-title"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="epistemic-title">
+    A user's knowledge graph with a missing concept that an AI agent proactively addresses
+  </title>
+  <defs>
+    <marker id="epistemic-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)" />
+    </marker>
+    <radialGradient id="epistemic-glow">
+      <stop offset="0%" stop-color="#8ab4ff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#8ab4ff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <text x="32" y="30" class="caps">User knowledge</text>
+
+  {edges.map(([from, to]) => {
+    const [x1, y1] = nodes[from as keyof typeof nodes];
+    const [x2, y2] = nodes[to as keyof typeof nodes];
+    return <line x1={x1} y1={y1} x2={x2} y2={y2} class="edge" />;
+  })}
+  <line x1={nodes.d[0]} y1={nodes.d[1]} x2={gap[0]} y2={gap[1]} class="edge missing" />
+  <line x1={nodes.g[0]} y1={nodes.g[1]} x2={gap[0]} y2={gap[1]} class="edge missing" />
+
+  {Object.values(nodes).map(([x, y]) => (
+    <circle cx={x} cy={y} r="7" class="node" />
+  ))}
+
+  <circle cx={gap[0]} cy={gap[1]} r="40" fill="url(#epistemic-glow)" />
+  <circle cx={gap[0]} cy={gap[1]} r="15" class="gap" />
+  <text x={gap[0]} y={gap[1] + 5} class="q" text-anchor="middle">?</text>
+  <text x={gap[0]} y={gap[1] + 36} class="label" text-anchor="middle">knowledge gap</text>
+
+  <path d="M376,126 Q336,80 294,116" class="reach" marker-end="url(#epistemic-arrow)" />
+  <text x="338" y="76" class="label italic" text-anchor="middle">proactive help</text>
+
+  <rect x="378" y="113" width="46" height="46" rx="12" class="agent" />
+  <path
+    d="M401,122 Q403,134 413,136 Q403,138 401,150 Q399,138 389,136 Q399,134 401,122 Z"
+    class="spark"
+  />
+  <text x="401" y="180" class="caps" text-anchor="middle">Agent</text>
+</svg>
+
+<style>
+  svg {
+    --accent: #8ab4ff;
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+
+  .caps {
+    fill: rgba(255, 255, 255, 0.6);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .label {
+    fill: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+  }
+
+  .italic {
+    font-style: italic;
+  }
+
+  .edge {
+    stroke: rgba(255, 255, 255, 0.3);
+    stroke-width: 1.25;
+  }
+
+  .edge.missing {
+    stroke-dasharray: 3 4;
+    stroke: rgba(138, 180, 255, 0.55);
+  }
+
+  .node {
+    fill: #fff;
+    opacity: 0.88;
+  }
+
+  .gap {
+    fill: rgba(11, 31, 58, 0.6);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+  }
+
+  .q {
+    fill: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .reach {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.75;
+  }
+
+  .agent {
+    fill: rgba(138, 180, 255, 0.14);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  .spark {
+    fill: var(--accent);
+  }
+</style>

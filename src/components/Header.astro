@@ -1,9 +1,14 @@
 ---
+import { site } from '../data/site';
+
 const links = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
+  { href: '#publications', label: 'Publications' },
+  { href: '#awards', label: 'Awards' },
   { href: '#contact', label: 'Contact' },
+  { href: site.resume, label: 'Resume', external: true },
 ];
 ---
 
@@ -16,7 +21,15 @@ const links = [
     <nav id="site-nav" aria-label="Primary">
       <ul>
         {links.map((link) => (
-          <li><a href={link.href}>{link.label}</a></li>
+          <li>
+            <a
+              href={link.href}
+              class={link.external ? 'resume' : undefined}
+              {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+            >
+              {link.label}
+            </a>
+          </li>
         ))}
       </ul>
     </nav>
@@ -80,6 +93,17 @@ const links = [
   nav a:focus-visible {
     opacity: 1;
     border-bottom-color: var(--white);
+  }
+
+  nav a.resume {
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+  }
+
+  nav a.resume:hover,
+  nav a.resume:focus-visible {
+    border-color: var(--white);
   }
 
   .menu-toggle {

@@ -2,6 +2,7 @@
 import QLensVisual from './visuals/QLensVisual.astro';
 import EpistemicVisual from './visuals/EpistemicVisual.astro';
 import VideoEmbed from './visuals/VideoEmbed.astro';
+import OpticalVisual from './visuals/OpticalVisual.astro';
 
 const projects = [
   {
@@ -16,17 +17,26 @@ const projects = [
     ],
   },
   {
+    title: 'Energy Models for Optical Transformers',
+    meta: 'Logan Wright Lab · Yale Applied Physics',
+    summary: 'Building energy models of when optical hardware can run large language models more efficiently than GPUs, extending the <a href="https://arxiv.org/abs/2302.10360">Optical Transformers</a> paper. Reproduced the paper’s model and found a bug overestimating future gains by ~40%, then extended it to autoregressive decoding: a ~0.9× advantage if the KV cache is reloaded, up to 1,800× if it is held optically. The advantage grows with head size but falls 4–16× under grouped-query attention, used by many modern LLMs.',
+    tags: ['Optical Computing', 'ML Systems', 'Energy Modeling'],
+    visual: 'optical',
+    caption: 'Decoding advantage over an A100 GPU, from my energy model',
+    links: [],
+  },
+  {
     title: 'Epistemically-Motivated Proactive AI Agents',
-    meta: 'Co-author · ACL 2026',
-    summary: 'Co-author to <a href="https://arxiv.org/pdf/2601.09926">ACL 2026 paper</a> proposing agentic AI framework that adopts an epistemic approach to proactivity aimed at addressing user knowledge gaps. Contributed to literature review, preprocessed 4 datasets, engaged in synthetic dataset generation, and fine-tuned a Transformer-based model',
+    meta: 'Co-author · Findings of ACL 2026',
+    summary: 'Co-author of a <a href="https://arxiv.org/abs/2601.09926">Findings of ACL 2026 paper</a> (ACL is the #1-ranked NLP venue on <a href="https://scholar.google.com/citations?view_op=top_venues&hl=en&vq=eng_computationallinguistics">Google Scholar Metrics</a>) proposing an agentic AI framework that adopts an epistemic approach to proactivity aimed at addressing user knowledge gaps. Compiled weekly literature reviews that set project direction, preprocessed 4 candidate datasets, generated synthetic data, and ran a trial LoRA fine-tune of Llama-3-8B.',
     tags: ['Agentic AI', 'Machine Learning', 'Research'],
     visual: 'epistemic',
     links: [{ label: 'Paper', href: 'https://arxiv.org/pdf/2601.09926' }],
   },
   {
     title: 'Animated Math Explainers',
-    meta: 'PiMath · 21.8k+ views · 515+ subscribers',
-    summary: 'Created visual math explainers using the Python library Manim for high school’s calculus students. Posted videos to the channel <a href="https://www.youtube.com/@pimath7779">PiMath</a>, which has 21.8k+ views and 515+ subscribers, with a global comment base.',
+    meta: 'PiMath · 22.1k+ views · 515+ subscribers',
+    summary: 'Created visual math explainers using the Python library Manim for high school’s calculus students. Posted videos to the channel <a href="https://www.youtube.com/@pimath7779">PiMath</a>, which has 22.1k+ views and 515+ subscribers, with a global comment base.',
     tags: ['Teaching', 'Python', 'Design'],
     visual: 'video',
     caption: 'Featured: a visual explanation of integration by parts',
@@ -48,6 +58,7 @@ const projects = [
             <div class="frame">
               {project.visual === 'qlens' && <QLensVisual />}
               {project.visual === 'epistemic' && <EpistemicVisual />}
+              {project.visual === 'optical' && <OpticalVisual />}
               {project.visual === 'video' && (
                 <VideoEmbed id="g28D_Wczd8E" title="One of Calculus's Most Famous Theorems Explained Visually" />
               )}
@@ -63,14 +74,16 @@ const projects = [
                 <li>{tag}</li>
               ))}
             </ul>
-            <div class="links">
-              {project.links.map((link) => (
-                <a href={link.href} target="_blank" rel="noreferrer">
-                  {link.label}
-                  <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
+            {project.links.length > 0 && (
+              <div class="links">
+                {project.links.map((link) => (
+                  <a href={link.href} target="_blank" rel="noreferrer">
+                    {link.label}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </article>
       ))}

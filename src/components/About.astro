@@ -7,21 +7,40 @@
       <h2>About</h2>
     </div>
     <div class="about-card">
-      <p class="placeholder">
-        Hello! I'm a first-year undergraduate student at Yale currently pursuing a degree in Computer Science and Mathematics. I'm deeply interested in creative problem-solving and mathematical methods. Previously, I engaged with Transformer machine learning research, olympiad physics, and competitive mathematics.
-      </p>
+      <div class="bio">
+        <p>
+          I study Computer Science and Mathematics at Yale, and I'm drawn to problems where
+          mathematical structure explains how complex systems behave. My work spans machine
+          learning interpretability, energy-efficient AI hardware, and language-model agents.
+        </p>
+        <p>
+          As first author of <strong>QLens</strong>, I built an end-to-end PyTorch pipeline that
+          models a Transformer's layer-by-layer predictions with tools from quantum mechanics, and
+          validated it with permutation tests across three models. I co-authored <strong>PROPER
+          Agents</strong> (Findings of ACL 2026). In the Logan Wright Lab at Yale Applied
+          Physics, I build energy models of optical hardware for large language models. While
+          reproducing the original paper's model, I found a bug that overestimated future gains
+          by ~40%.
+        </p>
+        <p>
+          Beyond research, I'm modeling limit order books from millions of high-frequency
+          snapshots, and I've made animated calculus explainers with 22.1k+ views. Olympiad physics and competition math
+          taught me how I like to work: check the assumptions, quantify the uncertainty, and turn
+          messy problems into models that can be tested.
+        </p>
+      </div>
       <ul class="facts">
         <li>
-          <span>Location</span>
-          <strong>New Haven, CT</strong>
-        </li>
-        <li>
-          <span>Focus</span>
-          <strong>Interested in Computer Science, Mathematics, and Physics </strong>
+          <span>Research</span>
+          <strong>ML interpretability · Optical computing · LLM agents</strong>
         </li>
         <li>
           <span>Currently</span>
-          <strong>Exploring further topics in machine learning and quantum mechanics</strong>
+          <strong>Logan Wright Lab, Yale Applied Physics</strong>
+        </li>
+        <li>
+          <span>Toolkit</span>
+          <strong>Python · PyTorch · Hugging Face · Polars · Django · SQL</strong>
         </li>
       </ul>
     </div>
@@ -39,6 +58,14 @@
     border-radius: var(--radius);
     padding: 2rem;
     box-shadow: var(--shadow);
+  }
+
+  .bio {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 52rem;
+    font-size: 1.02rem;
   }
 
   .facts {

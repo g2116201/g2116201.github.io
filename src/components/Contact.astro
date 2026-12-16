@@ -1,16 +1,23 @@
 ---
+import { site, profileLinks } from '../data/site';
 ---
 
 <section id="contact" class="section contact">
   <div class="container">
     <div class="section-header">
       <h2>Contact</h2>
-      <p>Please feel free to reach out to me through GitHub or LinkedIn.</p>
+      <p>Please feel free to reach out to me via email at <a class="email" href={`mailto:${site.email}`}>{site.email}</a>. I'm also on GitHub and LinkedIn, and my resume is linked below.</p>
     </div>
     <div class="contact-card">
-      <!-- <a href="mailto:your.email@example.com">your.email@example.com</a> -->
-      <a href="https://github.com/g2116201" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/a0409202501g/?isSelfProfile=true" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href={site.resume} target="_blank" rel="noreferrer">Resume</a>
+      {profileLinks.map((link) => (
+        <a
+          href={link.href}
+          {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+        >
+          {link.label}
+        </a>
+      ))}
     </div>
   </div>
 </section>
@@ -23,6 +30,16 @@
 
   .contact .section-header p {
     color: rgba(255, 255, 255, 0.75);
+  }
+
+  .email {
+    color: var(--white);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .email:hover,
+  .email:focus-visible {
+    border-bottom-color: var(--white);
   }
 
   .contact-card {

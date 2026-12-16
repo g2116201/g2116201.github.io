@@ -1,0 +1,170 @@
+---
+// Long-context decoding advantage (optical vs. A100 GPU, t = 1M tokens, B = 64)
+// against attention head size, read from the energy model in
+// Optical_Transformers_Research ("Long-Context Advantage vs Head Size and GQA
+// Group Size"). Values are approximate readings from that figure.
+const mha = [
+  { name: 'GPT-2', dh: 64, adv: 83 },
+  { name: 'GPT-3', dh: 128, adv: 165 },
+  { name: 'MT-NLG', dh: 160, adv: 205 },
+  { name: 'FUTURE-4q', dh: 1280, adv: 1800 },
+];
+const gqa = [
+  { name: 'Llama-3-8B', dh: 128, adv: 44 },
+  { name: 'Llama-3-70B', dh: 128, adv: 23 },
+  { name: 'Llama-3.1-405B', dh: 128, adv: 13.5 },
+];
+const reloaded = [64, 128, 160, 1280];
+
+// Log-log axes: head size 2^5.7 to 2^10.7, advantage 10^-0.3 to 10^3.5.
+const x = (dh: number) => 74 + (Math.log2(dh) - 5.7) * 72;
+const y = (adv: number) => 222 - (Math.log10(adv) + 0.3) * 44.5;
+const xTicks = [64, 128, 256, 512, 1024];
+const yTicks = [
+  { v: 1, label: '1×' },
+  { v: 10, label: '10×' },
+  { v: 100, label: '100×' },
+  { v: 1000, label: '1,000×' },
+];
+// Linear trend for multi-head attention (advantage ≈ 1.3 × head size)
+const trend = `M${x(56)},${y(1.3 * 56)} L${x(1500)},${y(1.3 * 1500)}`;
+const tri = (cx: number, cy: number, r = 4.2) =>
+  `M${cx},${cy - r} L${cx + r},${cy + r * 0.8} L${cx - r},${cy + r * 0.8} Z`;
+---
+
+<svg
+  viewBox="0 0 480 270"
+  role="img"
+  aria-labelledby="optical-title"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="optical-title">
+    Log-log plot of optical energy advantage at one million tokens against attention head size.
+    With the KV cache held in optical memory, multi-head attention models gain about 83 times
+    (GPT-2) to 205 times (MT-NLG), rising linearly with head size to about 1,800 times for a
+    hypothetical future model. Grouped-query attention Llama 3 models fall to 13 to 44 times.
+    Reloading the KV cache drops every model to about 0.9 times, below break-even.
+  </title>
+
+  <text x="24" y="24" class="caps">Decoding advantage at 1M tokens</text>
+
+  <!-- Legend -->
+  <g class="legend">
+    <circle cx="290" cy="20" r="3.5" class="mha" />
+    <text x="297" y="24">MHA</text>
+    <path d={tri(335, 20, 3.8)} class="gqa" />
+    <text x="342" y="24">GQA</text>
+    <circle cx="381" cy="20" r="3.2" class="reload" />
+    <text x="388" y="24">KV reloaded</text>
+  </g>
+
+  <!-- Gridlines and axis labels -->
+  {yTicks.map((t) => (
+    <g>
+      <line x1="70" x2="456" y1={y(t.v)} y2={y(t.v)} class={t.v === 1 ? 'breakeven' : 'grid'} />
+      <text x="64" y={y(t.v) + 3.5} class="tick" text-anchor="end">{t.label}</text>
+    </g>
+  ))}
+  {xTicks.map((t) => (
+    <text x={x(t)} y="240" class="tick" text-anchor="middle">{t}</text>
+  ))}
+  <text x="456" y="258" class="axis-label" text-anchor="end">attention head size (dims)</text>
+  <text x="456" y={y(1) - 5} class="tick faint" text-anchor="end">break-even</text>
+
+  <!-- MHA trend -->
+  <path d={trend} class="trend" />
+
+  <!-- KV reloaded: everything collapses below break-even -->
+  {reloaded.map((dh) => <circle cx={x(dh)} cy={y(0.9)} r="3.2" class="reload" />)}
+
+  <!-- GQA -->
+  {gqa.map((p) => <path d={tri(x(p.dh), y(p.adv))} class="gqa" />)}
+  <text x={x(128) + 9} y={y(23) + 3.5} class="label">Llama 3 / 3.1 (GQA)</text>
+
+  <!-- MHA, KV in optical memory -->
+  {mha.map((p) => <circle cx={x(p.dh)} cy={y(p.adv)} r="4.2" class="mha" />)}
+  <text x={x(64) + 8} y={y(83) - 6} class="label">GPT-2</text>
+  <text x={x(128) - 8} y={y(165) - 6} class="label" text-anchor="end">GPT-3</text>
+  <text x={x(160) + 8} y={y(205) + 4} class="label">MT-NLG</text>
+  <text x={x(1280) - 9} y={y(1800) - 9} class="value" text-anchor="end">~1,800×</text>
+  <text x={x(1280) - 9} y={y(1800) + 3} class="label" text-anchor="end">hypothetical future model</text>
+</svg>
+
+<style>
+  svg {
+    --accent: #8ab4ff;
+    --warm: #f6a96b;
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+
+  .caps {
+    fill: rgba(255, 255, 255, 0.6);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .legend text {
+    fill: rgba(255, 255, 255, 0.7);
+    font-size: 9.5px;
+  }
+
+  .grid {
+    stroke: rgba(255, 255, 255, 0.09);
+  }
+
+  .breakeven {
+    stroke: rgba(255, 255, 255, 0.4);
+    stroke-dasharray: 4 3;
+  }
+
+  .tick {
+    fill: rgba(255, 255, 255, 0.55);
+    font-size: 9px;
+  }
+
+  .faint {
+    fill: rgba(255, 255, 255, 0.45);
+    font-style: italic;
+  }
+
+  .axis-label {
+    fill: rgba(255, 255, 255, 0.6);
+    font-size: 10px;
+  }
+
+  .label {
+    fill: rgba(255, 255, 255, 0.75);
+    font-size: 9.5px;
+  }
+
+  .value {
+    fill: var(--accent);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .trend {
+    stroke: var(--accent);
+    stroke-opacity: 0.35;
+    stroke-dasharray: 2 4;
+    stroke-width: 1.25;
+  }
+
+  .mha {
+    fill: var(--accent);
+  }
+
+  .gqa {
+    fill: var(--warm);
+  }
+
+  .reload {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.55);
+    stroke-width: 1.2;
+  }
+</style>

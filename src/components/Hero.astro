@@ -1,26 +1,61 @@
 ---
+import { site, profileLinks } from '../data/site';
 ---
 
 <section id="home" class="hero">
   <div class="container hero-grid">
-    <div class="portrait">
-      <img
-        src="/profile.jpeg"
-        alt="Portrait of Aditya Gupta"
-        width="420"
-        height="420"
-      />
-    </div>
     <div class="copy">
-      <p class="eyebrow">Student · Portfolio</p>
-      <h1>Aditya Gupta</h1>
+      <p class="eyebrow">{site.tagline}</p>
+      <h1>{site.name}</h1>
       <p class="lede">
-        Undergrad at Yale University
+        I work where machine learning meets physics and mathematics, from quantum-inspired
+        interpretability of Transformers to the energy limits of optical neural networks.
+      </p>
+      <p class="now">
+        Currently researching optical implementations of machine learning in the Logan Wright Lab,
+        Yale Applied Physics.
       </p>
       <div class="actions">
         <a class="btn primary" href="#projects">View projects</a>
-        <a class="btn ghost" href="#contact">Get in touch</a>
+        <a class="btn ghost" href={site.resume} target="_blank" rel="noreferrer">Resume</a>
+        <a class="btn ghost" href="#publications">Publications</a>
       </div>
+      <ul class="profiles" aria-label="Profiles">
+        {profileLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="portrait">
+      <svg class="orbits" viewBox="-300 -210 600 420" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="hero-glow">
+            <stop offset="0%" stop-color="#8ab4ff" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#8ab4ff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle r="210" fill="url(#hero-glow)" />
+        <circle r="200" class="ring faint" />
+        <circle r="118" class="ring" />
+        <g transform="rotate(-16)">
+          <ellipse rx="272" ry="78" class="ring accent" />
+          <circle cx="-262" cy="21" r="3.2" class="node" />
+          <circle cx="198" cy="-53" r="2.4" class="node dim" />
+        </g>
+        <g class="spin">
+          <circle r="156" class="ring dashed" />
+          <circle cx="-141.4" cy="-65.9" r="4" class="node" />
+          <circle cx="119.5" cy="100.3" r="2.6" class="node dim" />
+        </g>
+      </svg>
+      <img src="/profile.jpeg" alt="Portrait of Aditya Gupta" width="200" height="200" />
     </div>
   </div>
 </section>
@@ -29,41 +64,54 @@
   .hero {
     background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
     color: var(--white);
-    padding: 5rem 0 4.5rem;
+    padding: 4.5rem 0 4rem;
+    overflow: hidden;
+  }
+
+  .copy {
+    position: relative;
+    z-index: 1;
   }
 
   .hero-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-    gap: 2.25rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3rem;
   }
 
   .eyebrow {
     text-transform: uppercase;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     font-size: 0.78rem;
+    font-weight: 600;
     opacity: 0.75;
     margin-bottom: 0.75rem;
   }
 
   h1 {
-    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
     line-height: 1.1;
-    margin-bottom: 1rem;
+    margin-bottom: 1.1rem;
   }
 
   .lede {
-    max-width: 38rem;
-    opacity: 0.9;
-    margin: 0 auto 1.75rem;
+    max-width: 40rem;
+    font-size: 1.12rem;
+    opacity: 0.92;
+    margin-bottom: 0.75rem;
+  }
+
+  .now {
+    max-width: 40rem;
+    font-size: 0.95rem;
+    opacity: 0.7;
+    margin-bottom: 1.75rem;
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 0.85rem;
   }
 
@@ -71,7 +119,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.75rem 1.3rem;
+    padding: 0.7rem 1.25rem;
     border-radius: 999px;
     font-weight: 600;
     border: 1px solid transparent;
@@ -86,20 +134,128 @@
     border-color: rgba(255, 255, 255, 0.45);
   }
 
-  .portrait {
-    width: 100%;
+  .ghost:hover,
+  .ghost:focus-visible {
+    border-color: var(--white);
+  }
+
+  .profiles {
+    list-style: none;
     display: flex;
-    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    margin-top: 1.5rem;
+    font-size: 0.92rem;
+  }
+
+  .profiles a {
+    opacity: 0.75;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 0.1rem;
+  }
+
+  .profiles a:hover,
+  .profiles a:focus-visible {
+    opacity: 1;
+    border-bottom-color: var(--white);
+  }
+
+  .portrait {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .orbits {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 37.5rem;
+    height: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .ring {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 1;
+  }
+
+  .ring.faint {
+    stroke: rgba(255, 255, 255, 0.07);
+  }
+
+  .ring.accent {
+    stroke: rgba(138, 180, 255, 0.22);
+  }
+
+  .ring.dashed {
+    stroke: rgba(138, 180, 255, 0.3);
+    stroke-dasharray: 2 7;
+  }
+
+  .node {
+    fill: #8ab4ff;
+    opacity: 0.85;
+  }
+
+  .node.dim {
+    opacity: 0.5;
+  }
+
+  .spin {
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: orbit 160s linear infinite;
+  }
+
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spin {
+      animation: none;
+    }
   }
 
   .portrait img {
-    width: min(100%, 18rem);
+    position: relative;
+    width: 11rem;
+    height: auto;
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: 50%;
-    border: 6px solid rgba(255, 255, 255, 0.9);
+    border: 3px solid rgba(255, 255, 255, 0.85);
     box-shadow: var(--shadow);
     background: var(--off-white);
-    margin-inline: auto;
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      padding: 3rem 0;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .portrait {
+      order: -1;
+      justify-items: start;
+    }
+
+    .orbits {
+      display: none;
+    }
+
+    .portrait img {
+      width: 6.5rem;
+    }
   }
 </style>

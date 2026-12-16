@@ -1,0 +1,200 @@
+---
+const self = 'Aditya Gupta';
+
+const publications = [
+  {
+    title: 'QLENS: Towards A Quantum Perspective of Language Transformers',
+    authors: ['Aditya Gupta', 'Kirandeep Kaur', 'Vinayak Gupta', 'Chirag Shah'],
+    venue: 'arXiv preprint arXiv:2510.11963',
+    year: 2025,
+    links: [
+      { label: 'arXiv', href: 'https://arxiv.org/abs/2510.11963' },
+      { label: 'PDF', href: 'https://arxiv.org/pdf/2510.11963' },
+      { label: 'Code', href: 'https://github.com/g2116201/QLens' },
+    ],
+    bibtex: `@misc{gupta2025qlens,
+  title         = {QLENS: Towards A Quantum Perspective of Language Transformers},
+  author        = {Gupta, Aditya and Kaur, Kirandeep and Gupta, Vinayak and Shah, Chirag},
+  year          = {2025},
+  eprint        = {2510.11963},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2510.11963}
+}`,
+  },
+  {
+    title:
+      'PROPER Agents: Proactivity Driven Personalized Agents for Advancing Knowledge Gap Navigation',
+    authors: ['Kirandeep Kaur', 'Vinayak Gupta', 'Aditya Gupta', 'Chirag Shah'],
+    venue: 'Findings of the Association for Computational Linguistics: ACL 2026',
+    year: 2026,
+    note: {
+      text: 'ACL is the #1-ranked NLP venue on Google Scholar Metrics',
+      href: 'https://scholar.google.com/citations?view_op=top_venues&hl=en&vq=eng_computationallinguistics',
+    },
+    links: [
+      { label: 'arXiv', href: 'https://arxiv.org/abs/2601.09926' },
+      { label: 'PDF', href: 'https://arxiv.org/pdf/2601.09926' },
+    ],
+    bibtex: `@inproceedings{kaur2026proper,
+  title     = {PROPER Agents: Proactivity Driven Personalized Agents for Advancing Knowledge Gap Navigation},
+  author    = {Kaur, Kirandeep and Gupta, Vinayak and Gupta, Aditya and Shah, Chirag},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+  year      = {2026},
+  eprint    = {2601.09926},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2601.09926}
+}`,
+  },
+];
+---
+
+<section id="publications" class="section publications">
+  <div class="container">
+    <div class="section-header">
+      <h2>Publications</h2>
+    </div>
+    <ol class="pubs">
+      {publications.map((pub) => (
+        <li class="pub">
+          <p class="title">{pub.title}</p>
+          <p class="authors">
+            {pub.authors.map((author, i) => (
+              <>
+                {author === self ? <strong>{author}</strong> : author}
+                {i < pub.authors.length - 1 && ', '}
+              </>
+            ))}
+          </p>
+          <p class="venue">
+            <em>{pub.venue}</em>, {pub.year}
+          </p>
+          {pub.note && (
+            <a class="note" href={pub.note.href} target="_blank" rel="noreferrer">
+              {pub.note.text}
+            </a>
+          )}
+          <div class="pub-links">
+            {pub.links.map((link) => (
+              <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+            ))}
+            <details>
+              <summary>BibTeX</summary>
+              <pre><code>{pub.bibtex}</code></pre>
+            </details>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .publications {
+    background: var(--off-white);
+  }
+
+  .pubs {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pub {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.6rem;
+  }
+
+  .title {
+    font-weight: 700;
+    font-size: 1.08rem;
+    line-height: 1.4;
+  }
+
+  .authors {
+    margin-top: 0.3rem;
+    color: var(--muted);
+  }
+
+  .authors strong {
+    color: var(--navy);
+  }
+
+  .venue {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .note {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background: #eaf1ff;
+    color: var(--navy-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .note:hover,
+  .note:focus-visible {
+    text-decoration: underline;
+  }
+
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .pub-links a,
+  summary {
+    display: inline-block;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy-light);
+    cursor: pointer;
+  }
+
+  .pub-links a:hover,
+  .pub-links a:focus-visible,
+  summary:hover,
+  summary:focus-visible {
+    border-color: var(--navy-light);
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details[open] {
+    flex-basis: 100%;
+  }
+
+  details[open] summary {
+    background: var(--off-white);
+  }
+
+  pre {
+    margin-top: 0.6rem;
+    padding: 1rem;
+    background: var(--navy);
+    color: rgba(255, 255, 255, 0.88);
+    border-radius: 10px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+</style>

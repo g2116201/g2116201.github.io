@@ -1,0 +1,74 @@
+---
+const awards = [
+  {
+    name: 'US Physics Olympiad (USAPhO)',
+    detail: '2× Honorable Mention, top ~300 of 6,000+ F = ma takers',
+  },
+  {
+    name: 'American Invitational Mathematics Examination (AIME)',
+    detail: '4× qualifier, top ~6,000 of 60,000+ AMC 10/12 takers',
+  },
+  {
+    name: 'American Mathematics Competition 10 (AMC 10)',
+    detail: '2× top 5%',
+  },
+  {
+    name: 'Yale Engineering & Science Scholar',
+    detail: 'One of ~100 selected from 54,000+ applicants',
+  },
+  {
+    name: 'National Merit Scholarship',
+    detail: 'Scholarship winner',
+  },
+  {
+    name: 'U.S. Presidential Scholars Program',
+    detail: '2026 candidate',
+  },
+];
+---
+
+<section id="awards" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Honors &amp; Awards</h2>
+    </div>
+    <ul class="awards">
+      {awards.map((award) => (
+        <li>
+          <strong>{award.name}</strong>
+          <span>{award.detail}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .awards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .awards li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--navy-light);
+    border-radius: 12px;
+  }
+
+  .awards span {
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  @media (max-width: 720px) {
+    .awards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
